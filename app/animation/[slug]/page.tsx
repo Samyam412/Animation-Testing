@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { animationConfig } from "@/config/animations";
 import { AnimationDemo } from "../_components/animation-demo";
 
+import styles from "./index.module.css";
+
 export default async function Page({
   params,
 }: {
@@ -13,26 +15,20 @@ export default async function Page({
   if (!route) notFound();
 
   return (
-    <main className="space-y-6">
-      <Link
-        href="/"
-        className="inline-flex items-center text-sm text-foreground/70 transition hover:text-foreground"
-      >
+    <main className={styles.container}>
+      <Link href="/" className={styles.backButton}>
         ← Back
       </Link>
 
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Animation: <span className="font-mono">{route.slug}</span>
+      <header className={styles.header}>
+        <h1 className={styles.headerTitle}>
+          Animation: <span className={styles.slug}>{route.slug}</span>
         </h1>
-        <p className="text-foreground/70">{route.name}</p>
+        <p className={styles.headerDescription}>{route.name}</p>
       </header>
 
-      <section className="rounded-xl border border-foreground/10 bg-foreground/3 p-6">
-        <div className="text-sm text-foreground/70">Canvas / demo area</div>
-        <div className="mt-4">
-          <AnimationDemo slug={slug} />
-        </div>
+      <section className={styles.demoArea}>
+        <AnimationDemo slug={slug} />
       </section>
     </main>
   );

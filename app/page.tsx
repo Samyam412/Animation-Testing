@@ -1,38 +1,31 @@
 import Link from "next/link";
 import { animationConfig } from "@/config/animations";
+import styles from "./page.module.css";
 
 export default function Home() {
   const animationRoutes = animationConfig.animationRoutes;
 
   return (
-    <main className="space-y-8">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          Animation testing playground
-        </h1>
-        <p className="text-foreground/70">
+    <main className={styles.container}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Animation testing playground</h1>
+        <p className={styles.description}>
           Pick an animation route below to preview and iterate quickly.
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className={styles.grid}>
         {animationRoutes.map((route) => (
           <Link
             key={route.slug}
             href={`/animation/${route.slug}`}
-            className="group rounded-xl border border-foreground/10 bg-foreground/3 p-4 transition hover:bg-foreground/6"
+            className={styles.card}
           >
-            <div className="flex items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="font-medium">{route.name}</div>
-                <div className="text-sm text-foreground/60">
-                  /animation/{route.slug}
-                </div>
-              </div>
-              <div className="text-sm text-foreground/60 transition group-hover:text-foreground/80">
-                Open →
-              </div>
+            <div className={styles.cardText}>
+              <div className={styles.cardName}>{route.name}</div>
+              <div className={styles.cardPath}>/animation/{route.slug}</div>
             </div>
+            <span className={styles.cardArrow}>Open →</span>
           </Link>
         ))}
       </section>

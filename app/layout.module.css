@@ -1,0 +1,5 @@
+.shell {
+  margin: 0 auto;
+  width: min(100%, 64rem);
+  padding: 2.5rem 1.5rem;
+}

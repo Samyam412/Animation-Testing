@@ -1,0 +1,46 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.backButton:hover {
+  text-decoration: underline;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.headerTitle {
+  font-size: clamp(1.75rem, 3vw, 2rem);
+  font-weight: 600;
+}
+
+.headerDescription {
+  color: var(--foreground);
+  opacity: 0.75;
+  font-size: 1rem;
+}
+
+.slug {
+  font-family: var(--font-mono);
+}
+
+.demoArea {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.04);
+}

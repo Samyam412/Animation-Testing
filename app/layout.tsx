@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import styles from "./layout.module.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +25,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
-      >
-        <div className="mx-auto w-full max-w-5xl px-4 py-10">{children}</div>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <div className={styles.shell}>{children}</div>
       </body>
     </html>
   );

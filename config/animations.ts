@@ -10,5 +10,9 @@ export const animationConfig: { animationRoutes: AnimationRoute[] } = {
       name: "Basic Motion Animations",
       slug: "motion-animations",
     },
+    {
+      name: "Hover Effects",
+      slug: "hover-effects",
+    },
   ],
 };

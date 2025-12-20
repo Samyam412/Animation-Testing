@@ -5,9 +5,11 @@ import { Button } from "@/components/ui/button";
 import { MotionAnimations } from "../../../components/animations";
 
 import styles from "./animation-demo.module.css";
+import { HoverEffects } from "../../../components/hover-animation";
 
 const animations = {
   "motion-animations": MotionAnimations,
+  "hover-effects": HoverEffects,
 } as const;
 
 export function AnimationDemo({ slug }: { slug: string }) {

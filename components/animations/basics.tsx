@@ -51,6 +51,19 @@ const ANIMATION_CONFIGS: AnimationConfig[] = [
       ease: "easeInOut",
     },
   },
+  {
+    name: "Infinite Rotate",
+    variants: {
+      initial: { rotate: 0, scale: 0.8 },
+      animate: { rotate: 360, scale: 0.8 },
+    },
+    transition: {
+      repeat: Infinity,
+      repeatType: "loop",
+      duration: 5,
+      ease: "linear",
+    },
+  },
 ];
 
 export const Basics = () => {

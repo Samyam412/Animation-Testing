@@ -2,18 +2,20 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import FadeIn from "./fade-in";
+import { MotionAnimations } from "../../../components/animations";
+
 import styles from "./animation-demo.module.css";
 
 const animations = {
-  "fade-in": FadeIn,
+  "motion-animations": MotionAnimations,
 } as const;
 
 export function AnimationDemo({ slug }: { slug: string }) {
   const [replayKey, setReplayKey] = React.useState(0);
 
-  const Component =
-    (animations as Record<string, React.ComponentType | undefined>)[slug];
+  const Component = (
+    animations as Record<string, React.ComponentType | undefined>
+  )[slug];
 
   return (
     <div className={styles.root}>
@@ -29,13 +31,11 @@ export function AnimationDemo({ slug }: { slug: string }) {
           <Component key={replayKey} />
         ) : (
           <div className={styles.missing}>
-            No component implemented for <span className={styles.slug}>{slug}</span>{" "}
-            yet.
+            No component implemented for{" "}
+            <span className={styles.slug}>{slug}</span> yet.
           </div>
         )}
       </div>
     </div>
   );
 }
-
-

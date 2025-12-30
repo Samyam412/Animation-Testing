@@ -4,12 +4,17 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { MotionAnimations } from "../../../components/animations";
 
-import styles from "./animation-demo.module.css";
 import { HoverEffects } from "../../../components/hover-animation";
+import { ThreeDModel } from "../../../components/3D-model";
+import SataliteMap from "../../../components/satalite-map";
+
+import styles from "./animation-demo.module.css";
 
 const animations = {
   "motion-animations": MotionAnimations,
   "hover-effects": HoverEffects,
+  "3d-model": ThreeDModel,
+  "satalite-map": SataliteMap,
 } as const;
 
 export function AnimationDemo({ slug }: { slug: string }) {

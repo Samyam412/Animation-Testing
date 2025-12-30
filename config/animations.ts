@@ -14,5 +14,7 @@ export const animationConfig: { animationRoutes: AnimationRoute[] } = {
       name: "Hover Effects",
       slug: "hover-effects",
     },
+    { name: "3D-model", slug: "3d-model" },
+    { name: "Satalite Map", slug: "satalite-map" },
   ],
 };
